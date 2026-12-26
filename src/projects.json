@@ -1,0 +1,648 @@
+[
+  {
+    "id": "banking",
+    "title": "Banking Decision Intelligence",
+    "category": ["Data science", "Data analytics", "AI & ML"],
+    "tech": ["Python", "NumPy", "Statistics", "PCA"],
+    "status": "Synthetic study",
+    "summary": "What does a missed default cost? Comparing decision thresholds on 800 synthetic accounts.",
+    "sections": [
+      [
+        "One loan decision, two kinds of error",
+        "A false alarm costs ₹50 in this exercise. A missed default costs ₹400. Treating them equally makes accuracy a poor guide to the decision. A seeded generator (2508) creates three hidden groups with different tenure, repayment scores, transaction histories and other signals. Every account is fictional."
+      ],
+      [
+        "From a sample to a decision",
+        "Monthly spend averages ₹8,938.20 with a sample standard deviation of ₹9,172.30. A stratified split reserves 240 of 800 rows for testing. Seven standardized inputs feed logistic regression. Five-neighbor KNN scores 75.83% accuracy, below the 78.75% always-negative baseline. At 0.50 the logistic model reaches 80.42% but misses 27 of 51 defaults."
+      ],
+      [
+        "A cheaper decision in this exercise",
+        "The training cost minimum selects 0.15. On the test set, cost falls from ₹11,800 at 0.50 to ₹6,050 at 0.15. Separately, K-means produces segments of 322, 255 and 223 records. Two principal components capture 75.93% of variance across five standardized features."
+      ]
+    ],
+    "limit": "Change the costs or population and the choice can change. This independent exercise uses no customer records and implies no commercial savings or company affiliation.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/phonepe-banking-decision-intelligence",
+    "demo": "https://bharadwaj204.github.io/phonepe-banking-decision-intelligence/",
+    "art": "/art/banking.svg"
+  },
+  {
+    "id": "vision",
+    "title": "Traffic Sign Recognition CNN",
+    "category": ["AI & ML", "Research"],
+    "tech": ["Python", "TensorFlow", "Keras", "OpenCV", "Streamlit"],
+    "status": "Tested demo",
+    "summary": "Tracing one wrong prediction back to the order of three color channels.",
+    "sections": [
+      [
+        "Training a 43-class classifier",
+        "The network learns from resized 32 × 32 color images. Paired convolutional layers with 32, 64 and 128 filters extract features. Pooling reduces the spatial dimensions, dropout regularizes training and a final softmax produces 43 scores."
+      ],
+      [
+        "An invisible mismatch",
+        "OpenCV read the training images in BGR order. A PIL upload supplied RGB. The tensor shape was right but the channels carried different meanings. Matching the upload path to the training convention fixed that inconsistency."
+      ],
+      [
+        "A regression test with one sign",
+        "On the same synthetic no-entry image, the original path returned Keep left at 59.40% confidence. After the channel correction, No entry led at 90.90%. The fixture isolates a preprocessing error without retraining the network."
+      ]
+    ],
+    "limit": "One regression test cannot estimate model accuracy or reliability on real roads. Training plots and dataset imagery are withheld pending rights review.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "https://bharadwaj-traffic-sign-recognition.streamlit.app/",
+    "art": "/art/vision.webp"
+  },
+  {
+    "id": "maps",
+    "title": "Cartographic Generalization AI",
+    "category": ["Research", "Full stack"],
+    "tech": ["Python", "FastAPI", "React", "TypeScript", "WKT"],
+    "status": "Tested demo",
+    "summary": "Separating line features to make a map legible while keeping the higher-priority highway fixed.",
+    "sections": [
+      [
+        "Linework becomes a map",
+        "At a small scale, the width of a road symbol can hide its neighbor. The upload endpoint reads WKT line strings, display width, feature type and priority. Three input features represent a highway, a road and a river."
+      ],
+      [
+        "A rule for displacement",
+        "FastAPI constructs typed map features. The detector checks their visual footprints. For a conflict, the iterative agent holds the higher-priority feature in place and translates its neighbor, then checks again. CartoDisplace explores parsing, clearance and displacement in a React and TypeScript browser edition."
+      ],
+      [
+        "One conflict resolved",
+        "The three-line upload went from one overlap to zero. Repairing the comma parser kept coordinate pairs intact. A bad width returned HTTP 400 with the failing line number. The explorer below replays the service response."
+      ]
+    ],
+    "limit": "This is geometry processing. No trained model or guarantee of topology preservation is established. Dense intersections need separate tests.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/CartoDisplace",
+    "demo": "https://cartographic-generalization-ai.onrender.com/",
+    "art": "/art/maps.svg"
+  },
+  {
+    "id": "rowlens",
+    "title": "RowLens",
+    "category": ["Data analytics", "Data engineering"],
+    "tech": ["JavaScript", "CSV", "HTML", "CSS"],
+    "status": "Working app",
+    "summary": "A browser-based CSV inspector that catches duplicate records and fragile identifiers before export.",
+    "sections": [
+      [
+        "Keep the original within reach",
+        "A spreadsheet can turn an identifier like 00184 into 184. RowLens reads UTF-8 locally, infers the delimiter from the first line and treats the first record as headers. The table stays on the device."
+      ],
+      [
+        "Inspect a flag before acting",
+        "Exact duplicates match every field. Identifier warnings include leading zeros and long digit strings. A highlighted cell can be compared with the original. Reviewers can remove copies, change cells and undo recent actions before export."
+      ],
+      [
+        "Two small checks",
+        "The built-in 180-row example flagged 45 rows. A separate 12-row, nine-column upload flagged none. Export protects formula-like text with an apostrophe. The miniature below demonstrates two review rules without any upload."
+      ]
+    ],
+    "limit": "Warnings are suggestions. A clean result cannot establish correctness. The app retains 25 changes until a reload or replacement of the dataset.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/RowLens",
+    "demo": "https://bharadwaj204.github.io/RowLens",
+    "art": "/art/rowlens.svg"
+  },
+  {
+    "id": "commerce",
+    "title": "E-commerce Synthetic Data Platform",
+    "category": ["Data engineering", "Data analytics", "Automation"],
+    "tech": ["Python", "SQL", "ETL", "SQLite", "Streamlit", "pandas"],
+    "status": "Tested demo",
+    "summary": "Following a fictional order through five relational tables to a revenue chart.",
+    "sections": [
+      [
+        "Start with relationships",
+        "The generator constructs customers and products, then orders, order items and payments. Fictional rows let a learner inspect a complete reporting path without exposing real purchases."
+      ],
+      [
+        "Preserve the grain",
+        "The Python loader reads generated files into SQLite. Primary keys identify rows. Foreign keys connect orders to customers, items to orders and products, and payments to orders. Positive quantity and nonnegative amount checks constrain invalid inputs."
+      ],
+      [
+        "Move from SQL to a dashboard",
+        "Five dashboard pages were exercised with generated samples, including customer and product lists, order trends, top customers and revenue charts. Aggregating orders before joining line items prevents an order total being counted once per item."
+      ]
+    ],
+    "limit": "This is a synthetic workflow using local storage. It does not establish production throughput, real demand patterns or an external warehouse connection.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/Ecom-synthetic-data-platform",
+    "demo": "https://bharadwaj204-ecom-synthetic-data-platform-dashboardapp-5zycgc.streamlit.app",
+    "art": "/art/commerce.svg"
+  },
+  {
+    "id": "events",
+    "title": "Campus Event Management",
+    "category": ["Full stack", "Data engineering"],
+    "tech": ["JavaScript", "Express", "PostgreSQL", "Node.js"],
+    "status": "Tested demo",
+    "summary": "Booking the last few seats is easy to display. The harder question is what survives a reload.",
+    "sections": [
+      [
+        "One seat, two operations",
+        "A browser shows event availability and sends reservation or cancellation requests. An Express service manages the booking lifecycle. The tested deployment used PostgreSQL on Neon for short-lived anonymous bookings."
+      ],
+      [
+        "Check beyond the current screen",
+        "The key test was reading the event again after reloading. Updating a local counter alone could make the interface look correct even when a write failed. The deployed demo retained the reservation across a reload."
+      ],
+      [
+        "A reversible test",
+        "Availability moved from 30 to 29, stayed at 29 on reload and returned to 30 after cancellation and another reload. The recorded release used a 24-hour booking limit. The local simulator performs no network writes."
+      ]
+    ],
+    "limit": "The sequence covers one booking. Parallel requests, overselling prevention, expiry behavior and recovery from database faults need separate testing.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/Campus-Event-Management-Platform",
+    "demo": "https://campus-events-bharadwaj.onrender.com/",
+    "art": "/art/events.svg"
+  },
+  {
+    "id": "onebox",
+    "title": "ReachInbox Onebox AI",
+    "category": ["Automation", "Full stack", "Generative AI"],
+    "tech": ["TypeScript", "Express", "IMAP", "Elasticsearch"],
+    "status": "Tested demo",
+    "summary": "Search conversations across two sample inboxes.",
+    "sections": [
+      [
+        "Design",
+        "The service separates IMAP synchronization, indexing and optional Gemini classification. A separate browser mode filters six fictional messages so visitors never need a mail connection."
+      ],
+      [
+        "Evidence",
+        "Search, dates, five categories, threads, confidence filters and empty results were checked with the synthetic inbox. The isolated path sends no mail or model requests."
+      ]
+    ],
+    "limit": "Mailbox synchronization, retries and classifier quality require a separate evaluation.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/ReachInbox-Onebox-AI",
+    "demo": "https://reachinbox-onebox-ai-1.onrender.com/?demo=1",
+    "art": ""
+  },
+  {
+    "id": "5g",
+    "title": "5G Core Network Management",
+    "category": ["Networking & systems", "Research"],
+    "tech": ["Python", "Flask", "SNMP", "NETCONF", "YANG"],
+    "status": "Research prototype",
+    "summary": "Explore a common management plane for mobile core components.",
+    "sections": [
+      [
+        "Design",
+        "Python orchestration sits between an Open5GS lab setup and protocol-specific services. NETCONF and RESTCONF handle configuration while SNMP provides an observation path."
+      ],
+      [
+        "Evidence",
+        "The architecture separates configuration, telemetry and dashboard views. A simulator offers a way to reason about protocol operations without exposing a real network."
+      ]
+    ],
+    "limit": "Private lab access is required for carrier-style integration tests. No operational scale is claimed.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/5G-Core-Network-Management",
+    "demo": "",
+    "art": ""
+  },
+  {
+    "id": "income",
+    "title": "Income Classifier",
+    "category": ["AI & ML", "Data science"],
+    "tech": ["Python", "scikit-learn", "Streamlit"],
+    "status": "Tested demo",
+    "summary": "Compare classification pipelines on tabular Adult income records.",
+    "sections": [
+      [
+        "Design",
+        "Preprocessing encodes categorical data before training. Candidate models include random forests, gradient boosting and logistic regression. The prediction interface needs the same encoders as training."
+      ],
+      [
+        "Evidence",
+        "A rebuild of the serving artifacts recorded 86.98% test accuracy across 6,513 held-out rows. A fictional input also reached the prediction screen."
+      ]
+    ],
+    "limit": "Accuracy alone hides class and subgroup errors. This educational example is unsuitable for decisions about individuals.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/income-classifier",
+    "demo": "https://income-classifier.streamlit.app",
+    "art": ""
+  },
+  {
+    "id": "cms",
+    "title": "Omni CMS",
+    "category": ["Full stack"],
+    "tech": ["React", "Express", "PostgreSQL", "JavaScript"],
+    "status": "Tested demo",
+    "summary": "Separate editorial controls from the public lesson catalog.",
+    "sections": [
+      [
+        "Design",
+        "A block editor composes pages. An Express content service exposes page data to a separate reading interface. The source includes a PostgreSQL adapter."
+      ],
+      [
+        "Evidence",
+        "The editor sign-in and sign-out flow, service health and two-lesson catalog were checked. The public link goes to the reader."
+      ]
+    ],
+    "limit": "No content was changed during the check. Editing permissions, persistence and rollback need further testing.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/Omni-CMS",
+    "demo": "https://omni-cms-public.onrender.com",
+    "art": ""
+  },
+  {
+    "id": "drive",
+    "title": "DriveSense",
+    "category": ["AI & ML", "Data engineering"],
+    "tech": ["React", "Node.js", "FastAPI", "Python"],
+    "status": "Simulation",
+    "summary": "Investigate abnormal readings in a vehicle telemetry stream.",
+    "sections": [
+      [
+        "Design",
+        "The source pairs an ingestion service with a Python model service, synthetic telemetry, Isolation Forest and random forest training code. The public simulator applies thresholds locally."
+      ],
+      [
+        "Evidence",
+        "The high-temperature preset showed 109 °C and triggered the expected warning. IndexedDB keeps simulated checks inside the browser."
+      ]
+    ],
+    "limit": "A threshold response cannot measure the predictive maintenance models. Labeled fault evaluation is still needed.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "https://drivesense-simulator.onrender.com/",
+    "art": ""
+  },
+  {
+    "id": "pricing",
+    "title": "Smart Product Pricing",
+    "category": ["AI & ML", "Data science"],
+    "tech": ["Python", "XGBoost", "scikit-learn"],
+    "status": "Simulation",
+    "summary": "Explore how product descriptions inform a price estimate.",
+    "sections": [
+      [
+        "Design",
+        "Offline experiments cover text and image features. The training script compares random forest, gradient boosting and XGBoost regression. The calculator illustrates pricing logic."
+      ],
+      [
+        "Evidence",
+        "Setting the comparison price equal to the 22.80 estimate produced zero error, a check of the arithmetic display."
+      ]
+    ],
+    "limit": "No held-out score or production inference is inferred from the calculator. Dataset and model artifacts remain outside the demo.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "https://smart-pricing-ensemble.onrender.com/",
+    "art": ""
+  },
+  {
+    "id": "query",
+    "title": "QuickQuery",
+    "category": ["Generative AI", "Automation"],
+    "tech": ["Python", "Streamlit", "OpenAI"],
+    "status": "API preview",
+    "summary": "Organize common questions in a student helpdesk.",
+    "sections": [
+      [
+        "Design",
+        "The application combines input validation, knowledge context, query analytics and an optional model endpoint. A session-only sign-in separates demo access from identity integrations."
+      ],
+      [
+        "Evidence",
+        "Session entry and exit were exercised with fictional student details. That test establishes navigation only."
+      ]
+    ],
+    "limit": "OAuth, messaging and answer quality remain unverified. Use fictional information only.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/QuickQuery-AI-Student-Helpdesk",
+    "demo": "https://bharadwaj204-quickquery-ai-student-helpdesk-app-bukjl1.streamlit.app/",
+    "art": ""
+  },
+  {
+    "id": "navigator",
+    "title": "Personal Knowledge Navigator",
+    "category": ["Generative AI", "Research"],
+    "tech": ["Python", "FastAPI", "FAISS", "React"],
+    "status": "In development",
+    "summary": "Retrieve passages from documents to support a question and answer flow.",
+    "sections": [
+      [
+        "Design",
+        "An upload component sends documents to Python utilities. A FAISS index provides the retrieval layer for the chat interface and a model integration supplies the generation path."
+      ],
+      [
+        "Evidence",
+        "The frontend build passed. The important design question is whether the passages actually support the answer a reader sees."
+      ]
+    ],
+    "limit": "Private storage, source attribution, retrieval quality and deletion tests need work before a public upload flow.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "",
+    "art": ""
+  },
+  {
+    "id": "agri",
+    "title": "AgriWISE",
+    "category": ["AI & ML", "Data analytics"],
+    "tech": ["Python", "Streamlit", "SQLite", "scikit-learn"],
+    "status": "Tested demo",
+    "summary": "Combine yield estimates with market and farm context.",
+    "sections": [
+      [
+        "Design",
+        "Two random forest regressors use structured farm data for yield and sustainability. Advisory modules assemble crop and market information in a Streamlit view."
+      ],
+      [
+        "Evidence",
+        "A fictional default farm returned rice, 5.05 tons and a score of 100. These describe one response, not measured yield."
+      ]
+    ],
+    "limit": "The score definition, regional calibration and data source need validation before practical use.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/AgriWISE_Project",
+    "demo": "https://agriwise.streamlit.app/",
+    "art": ""
+  },
+  {
+    "id": "students",
+    "title": "Student Performance Dashboard",
+    "category": ["Data analytics", "Data science"],
+    "tech": ["TypeScript", "React", "Next.js", "Python"],
+    "status": "Tested demo",
+    "summary": "Move from a grade sheet to individual results.",
+    "sections": [
+      [
+        "Design",
+        "CSV parsing supplies a dashboard with correlation, linear regression and clustering logic. A separate analysis notebook supports exploration."
+      ],
+      [
+        "Evidence",
+        "A sample with 12 fictional students loaded and individual results opened. The small fixture makes row counts easy to verify."
+      ]
+    ],
+    "limit": "The test does not validate predictions or large-file performance. Use fictional grades only.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/Student-Performance-Dashboard",
+    "demo": "https://student-performance-dashboard-iota.vercel.app",
+    "art": ""
+  },
+  {
+    "id": "netconf",
+    "title": "NETCONF Simulator",
+    "category": ["Networking & systems", "Academic & learning"],
+    "tech": ["Java", "Spring Boot", "Maven"],
+    "status": "Simulation",
+    "summary": "Practice reading a device configuration without a router.",
+    "sections": [
+      [
+        "Design",
+        "REST endpoints and a browser client represent a device session. The Java implementation models get, edit, copy and lock operations."
+      ],
+      [
+        "Evidence",
+        "A simulated connection opened, returned its configuration and disconnected successfully."
+      ]
+    ],
+    "limit": "Interoperability with real devices was outside this test.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/NETCONF",
+    "demo": "https://netconf-simulator.onrender.com/",
+    "art": ""
+  },
+  {
+    "id": "housing",
+    "title": "House Price Predictor",
+    "category": ["Data science", "Academic & learning"],
+    "tech": ["Python", "Django", "pandas", "scikit-learn"],
+    "status": "Tested demo",
+    "summary": "Trace regression from CSV input to prediction error.",
+    "sections": [
+      [
+        "Design",
+        "Django accepts features such as floor count, area and age. A pandas and scikit-learn path fits a model with price as the target."
+      ],
+      [
+        "Evidence",
+        "The linear regression run for a synthetic file of 48 rows reported a mean absolute error of 2,296.84 in sample units."
+      ]
+    ],
+    "limit": "The exercise is too small to support real property valuations. Free local storage can reset.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "https://house-price-predictor-l8dr.onrender.com/predictor/upload_dataset/",
+    "art": ""
+  },
+  {
+    "id": "reviews",
+    "title": "Review Anomaly Detector",
+    "category": ["AI & ML", "Data science"],
+    "tech": ["Python", "Streamlit", "scikit-learn"],
+    "status": "Tested demo",
+    "summary": "Find unusual wording in a collection of app reviews.",
+    "sections": [
+      [
+        "Design",
+        "Text normalization and TF-IDF features feed an Isolation Forest with a contamination setting of 0.1. Matching the runtime to the saved artifacts restored startup."
+      ],
+      [
+        "Evidence",
+        "A fictional review reached the result screen with a Genuine label. That wording is stronger than an anomaly score can justify."
+      ]
+    ],
+    "limit": "An unusual review is not proof of fraud. Labeled evaluation is missing.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/anomaly_app",
+    "demo": "https://anomalyapp.streamlit.app/",
+    "art": ""
+  },
+  {
+    "id": "mail",
+    "title": "SmartMail Draft Agent",
+    "category": ["Generative AI", "Automation"],
+    "tech": ["Next.js", "FastAPI", "SQLAlchemy"],
+    "status": "In development",
+    "summary": "Explore a path from selected message content to professional post drafts.",
+    "sections": [
+      [
+        "Design",
+        "A service architecture separates authorization, message retrieval, insight extraction and LinkedIn actions. The interface and schema are separate from the provider integrations."
+      ],
+      [
+        "Evidence",
+        "The frontend built successfully. A safe public example would use only fictional messages and require explicit human approval of a draft."
+      ]
+    ],
+    "limit": "No mail connection, publishing action or live OAuth test is part of this portfolio.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "",
+    "art": ""
+  },
+  {
+    "id": "edumind",
+    "title": "EduMind AI",
+    "category": ["Full stack", "Academic & learning"],
+    "tech": ["React", "TypeScript", "Vite"],
+    "status": "Tested demo",
+    "summary": "Continue a lesson directly from a subject dashboard.",
+    "sections": [
+      [
+        "Design",
+        "Local state connects subjects, schedule entries, achievements and an offline practice flow. The tutor is simulated."
+      ],
+      [
+        "Evidence",
+        "Practice, explanations, duplicate rejection and updated lesson totals were exercised. A new subject was reflected in the counter."
+      ]
+    ],
+    "limit": "New demo subjects reset when leaving the view. No learning gain or model personalization was measured.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/EduMind-AI",
+    "demo": "https://edu-mind-ai-gamma.vercel.app",
+    "art": ""
+  },
+  {
+    "id": "wiki",
+    "title": "AI Wiki Quiz",
+    "category": ["Generative AI", "Full stack"],
+    "tech": ["React", "FastAPI", "LangChain", "SQLAlchemy"],
+    "status": "API preview",
+    "summary": "Build a self-assessment flow around a reference article.",
+    "sections": [
+      [
+        "Design",
+        "An article form connects to a FastAPI parser. LangChain prompts, a Gemini integration and SQLAlchemy support generation and quiz history."
+      ],
+      [
+        "Evidence",
+        "The quiz form loaded and the backend responded. No generation request was needed to verify that path."
+      ]
+    ],
+    "limit": "Question accuracy and article grounding remain untested.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/AI-Wiki-Quiz",
+    "demo": "https://ai-wiki-quiz-1.onrender.com",
+    "art": ""
+  },
+  {
+    "id": "nms",
+    "title": "NMS Sentinel",
+    "category": ["Networking & systems", "Automation"],
+    "tech": ["FastAPI", "Python", "React", "SQLite"],
+    "status": "Research prototype",
+    "summary": "Bring network observations into one monitoring dashboard.",
+    "sections": [
+      [
+        "Design",
+        "A React dashboard is paired with a Python API, authentication and SQLAlchemy storage. This separates data collection from the operator view."
+      ],
+      [
+        "Evidence",
+        "The dashboard built successfully. Generated telemetry is the appropriate next fixture for checking alerts."
+      ]
+    ],
+    "limit": "An authorized lab is required to validate sampling behavior and recovery from network failures.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "",
+    "art": ""
+  },
+  {
+    "id": "voltage",
+    "title": "Voltage Stability Explorer",
+    "category": ["AI & ML", "Academic & learning"],
+    "tech": ["Python", "pandas", "scikit-learn"],
+    "status": "Simulation",
+    "summary": "Inspect how an input disturbance changes a stability label.",
+    "sections": [
+      [
+        "Design",
+        "The learning scripts train random forest and multilayer perceptron classifiers from CSV. The browser explorer separately demonstrates a rule."
+      ],
+      [
+        "Evidence",
+        "Changing the voltage dip to 0.31 produced Unstable in the rule-based view."
+      ]
+    ],
+    "limit": "A threshold example cannot establish the accuracy of either trained model.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "https://voltage-stability-explorer.onrender.com/",
+    "art": ""
+  },
+  {
+    "id": "loans",
+    "title": "Bank Lending System",
+    "category": ["Full stack", "Academic & learning"],
+    "tech": ["JavaScript", "HTML", "CSS"],
+    "status": "Simulation",
+    "summary": "Keep a loan payment tied to the right account.",
+    "sections": [
+      [
+        "Design",
+        "An in-memory ledger assigns loan and payment IDs. Seed records previously collided with new IDs, so a sample payment could affect the wrong loan."
+      ],
+      [
+        "Evidence",
+        "Two fictional loans received distinct identifiers. A payment reduced only the intended balance. Reloading clears the simulation."
+      ]
+    ],
+    "limit": "No banking integration or durable financial ledger is involved.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/Bank-System",
+    "demo": "https://bharadwaj204.github.io/Bank-System/",
+    "art": ""
+  },
+  {
+    "id": "salesforce",
+    "title": "Salesforce Models API",
+    "category": ["Automation", "Full stack"],
+    "tech": ["Apex", "Salesforce", "LWC"],
+    "status": "In development",
+    "summary": "Explore model interactions inside a housing dashboard.",
+    "sections": [
+      [
+        "Design",
+        "An Apex controller supplies data to a Lightning Web Component. Salesforce DX metadata defines how the dashboard is packaged."
+      ],
+      [
+        "Evidence",
+        "The source separates the housing data class, controller and browser component. Service results require an authorized sandbox."
+      ]
+    ],
+    "limit": "No live Models API call or deployed organization is verified.",
+    "checked": "26 Dec 2026",
+    "source": "",
+    "demo": "",
+    "art": ""
+  },
+  {
+    "id": "directory",
+    "title": "Employee Directory",
+    "category": ["Academic & learning"],
+    "tech": ["JavaScript", "HTML", "CSS"],
+    "status": "Coursework",
+    "summary": "Keep pagination meaningful when a search has no matches.",
+    "sections": [
+      [
+        "Design",
+        "A local data file supplies a paginated view. Full-name matching normalizes extra spaces before filtering and recalculates the current bounds."
+      ],
+      [
+        "Evidence",
+        "An absent name showed zero results and disabled forward navigation. A known sample name was found despite extra spaces."
+      ]
+    ],
+    "limit": "This is a small UI exercise. There is no shared directory backend.",
+    "checked": "26 Dec 2026",
+    "source": "https://github.com/Bharadwaj204/Employee-Directory",
+    "demo": "",
+    "art": ""
+  }
+]
+

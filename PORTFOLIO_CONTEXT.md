@@ -1,0 +1,18 @@
+# Portfolio context
+
+The professional heading describes a focus in applied AI and data engineering. It is separate from employment titles. Public copy describes reporting, transformation and validation work at a general level. No client data, private contact details or employment metrics belong in this project.
+
+The homepage is selective. Recruiters can use /overview/ for four studies and the experience summary. Technical readers can start with /lab/ or /projects/. Use the search button or keyboard shortcut to navigate without a pointer. Search filters local text and makes no language-model requests.
+
+## Evidence conventions
+
+- Reports distinguish source implementation, bounded demonstrations and offline simulations. Review dates describe point-in-time checks. A hosted entry page does not certify every feature.
+- Banking metrics describe fictional accounts. At 0.15 the reproduced confusion counts in TP, FP, TN, FN order are 45, 73, 116, 6. Costs assume ₹50 per false alarm and ₹400 per missed default.
+- Vision results compare class confidence on one generated image. The debugger replays inference rather than loading a model.
+- Map coordinates are a rounded service replay for a highway, road and river. The input has one overlap and the output has none.
+- The CSV example uses in-page state. The pipeline illustrates foreign keys and aggregation grain. The booking simulator keeps its mock store only until the page is closed or reloaded.
+- Keep supporting visuals labeled. The chart and sign covers are illustrations. The application captures are real signed-out views. Do not treat external service access as a requirement for running this website.
+
+## Editorial standards
+
+Prefer one project per family. State test inputs and limitations. Review role, rights, public access and attribution before adding any credential, screenshot or result. Do not publish private material, internal evidence files or full working folders. Academic programmes are listed without implying completion. A résumé link requires separate approval.

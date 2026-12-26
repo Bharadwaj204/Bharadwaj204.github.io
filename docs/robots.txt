@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bharadwaj204.github.io/sitemap.xml

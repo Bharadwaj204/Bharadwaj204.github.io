@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560"><rect width="960" height="560" fill="#adc7df"/><defs>
+<linearGradient id="sky" x2=".35" y2="1"><stop stop-color="#68a3d6"/><stop offset="1" stop-color="#c9e2f1"/></linearGradient>
+<linearGradient id="sign" x2=".8" y2=".9"><stop stop-color="#fc4331"/><stop offset=".63" stop-color="#e5251a"/><stop offset="1" stop-color="#b91b1c"/></linearGradient>
+<linearGradient id="metal"><stop stop-color="#354350"/><stop offset=".23" stop-color="#e4e4dd"/><stop offset=".56" stop-color="#838f97"/><stop offset="1" stop-color="#33404a"/></linearGradient>
+<filter id="cloud"><feTurbulence type="fractalNoise" baseFrequency=".008 .016" numOctaves="6"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 2 1 1 0 -2.1"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter></defs>
+<rect width="960" height="560" fill="url(#sky)"/><rect y="185" width="960" height="400" filter="url(#cloud)" opacity=".64"/>
+<path d="M475 350h28v220h-28z" fill="url(#metal)"/>
+<g transform="rotate(-8 490 265)"><circle cx="497" cy="271" r="169" fill="#2d3a44"/><circle cx="490" cy="265" r="170" fill="#f0ece4" stroke="#88969b" stroke-width="3"/><circle cx="490" cy="265" r="158" fill="url(#sign)"/><path d="M374 235h232v60H374Z" fill="#fff9ed"/>
+<g fill="#8b221d" stroke="#f79680" stroke-width="2"><circle cx="490" cy="149" r="4"/><circle cx="490" cy="381" r="4"/></g></g>
+<rect width="960" height="560" filter="url(#grain)" opacity=".15"/>
+<path d="M283 117V63h54m306 0h54v54m0 296v54h-54m-306 0h-54v-54" fill="none" stroke="white" stroke-width="4"/></svg>
