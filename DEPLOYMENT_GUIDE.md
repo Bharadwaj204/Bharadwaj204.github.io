@@ -15,3 +15,7 @@
 Record the known-good commit before each release. On a clean main branch, use git revert with the faulty release commit, review the resulting changes including docs, run the checks, and push main. For multiple dependent commits, restore the reviewed source and generated site together from a known-good revision in a new commit. Avoid force-pushing. Recheck the public site after the Pages job finishes.
 
 If the initial release must be withdrawn and there is no prior good commit, use the Pages unpublish option. This does not hide a public source repository. Any accidental exposure requires separate containment and credential rotation where applicable. Do not change other repositories or their visibility.
+
+## Version 2.0 quality gate
+
+Run npm run release before staging. It rebuilds docs and checks local destinations, one primary heading per route, project metadata, video files and expected output extensions. Follow with browser and secret checks. Confirm the publishing branch is main with /docs as the source. After the deployment finishes, compare the deployed HTML and static resources with the release build. To roll back this upgrade, revert the version 2 release commit in a clean checkout and verify the previous working site. The known-good pre-upgrade revision is 4946840.

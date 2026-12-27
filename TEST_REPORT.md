@@ -17,3 +17,11 @@ This report covers the static portfolio. External apps have separate test histor
 Run the checks in README.md. Use an empty browser profile and test both color themes. Visit the sitemap paths, check the command shortcut, use Tab and Enter, then repeat at mobile width. Toggle reduced motion. Verify the six labs against the written outcomes and try the zero-results state in the explorer. Run Lighthouse in mobile and desktop modes. Record the version and environment, as simulated measurements vary.
 
 For release review, inspect every staged path, run a redacted secret scan on the commit, and compare the deployed static HTML with the local build. A clean automated scan cannot rule out every disclosure. Keep private evidence and credentials outside this repository.
+
+## Version 2.0 checks · 27 December 2026
+
+The expanded build has 46 indexed pages, including three additional audience guides, research notes and local search. A separate 404 document handles unknown paths. Chrome tested all 46 pages at 1440, 820, 390 and 320 CSS pixels. The 184 combinations passed the route and overflow checks. Automated WCAG 2.0 and 2.1 A/AA checks covered 19 representative routes. No violations were detected in that sample.
+
+The focused test exercised audience navigation, question prompts and empty results, a synthetic reporting transformation, cost changes and reset, the network layer selector, the keyboard map divider, CSV import and export, the ETL example, booking state, video playback, mobile lab selection, contact-link copying and static rendering. CSV fixtures included commas in quotes, duplicates, blank values, formula-like text, malformed rows and an oversized file. Downloaded data was checked locally and the import flow made no external requests.
+
+The six silent walkthroughs are step-by-step captures of the portfolio examples. Four more public application screenshots cover pricing, DriveSense, NETCONF and voltage stability. The first release notes above are historical. The five GitHub snapshot links point to approved public projects.

@@ -1,3 +1,17 @@
+import {
+  Guide,
+  Views,
+  Brief,
+  Walkthrough,
+  Activity,
+  Directions,
+  Research,
+  Ask,
+  Share,
+  views,
+  briefs,
+} from "./Guides";
+import { Reporting } from "./Experiments";
 import { useState, useEffect, useRef } from "react";
 import {
   ArrowRight,
@@ -45,6 +59,7 @@ const nav = [
   ["Lab", "/lab/"],
   ["Projects", "/projects/"],
   ["Experience", "/experience/"],
+  ["Research", "/research/"],
   ["About", "/about/"],
 ];
 const url = (p: Project) => "/projects/" + p.id + "/";
@@ -84,7 +99,8 @@ function Header({ path }: { path: string }) {
   const options = [
     ...nav,
     ["Contact", "/contact/"],
-    ["Recruiter overview", "/overview/"],
+    ...views.map((v) => [v.title + " overview", v.path]),
+    ["Ask Bharadwaj", "/ask/"],
     ...projects.map((p) => [p.title, url(p), p.tech.join(" ")]),
     ...labNames.map((s, i) => [s, laburl(i)]),
   ].filter((a) =>
@@ -218,6 +234,7 @@ function Foot() {
         <div className="row bottom">
           <Logo />
           <span>{profile.name}</span>
+          <a href="/ask/">Ask Bharadwaj</a>
           <a href="/overview/">Recruiter overview</a>
           <a href={profile.linkedin}>
             LinkedIn <ArrowUpRight size={14} />
@@ -297,12 +314,14 @@ function Home() {
         </div>
         <Terrain />
       </section>
+      <Views />
       <section className="band selected">
         <div className="row">
           <h2>Selected work</h2>
           <Link href="/work/">View all work</Link>
         </div>
         <Gallery count={4} />
+        <Directions />
       </section>
       <section className="band labPreview">
         <div>
@@ -392,6 +411,19 @@ function LabPage({ path }: { path: string }) {
         desc="Replay recorded results and try small simulations. Each experiment runs in this page with sample data."
       />
       <section className="labLayout">
+        <label className="smallLab">
+          Choose an experiment
+          <select
+            value={index}
+            onChange={(e) => location.assign(laburl(+e.target.value))}
+          >
+            {labNames.map((name, i) => (
+              <option key={name} value={i}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className="labnav">
           {labNames.map((s, i) => (
             <a
@@ -537,7 +569,8 @@ function Explorer() {
 function Case({ p }: { p: Project }) {
   const i = projects.indexOf(p),
     next = projects[(i + 1) % projects.length],
-    shot = ["banking", "rowlens", "events", "maps"].includes(p.id);
+    extraShot = ["drive", "pricing", "netconf", "voltage"].includes(p.id),
+    shot = extraShot || ["banking", "rowlens", "events", "maps"].includes(p.id);
   return (
     <article>
       <a href="/projects/" className="link back">
@@ -570,6 +603,7 @@ function Case({ p }: { p: Project }) {
           )}
         </aside>
         <div className="story">
+          {i < 6 && <Brief index={i} />}
           {p.art && (
             <figure>
               <img
@@ -589,6 +623,7 @@ function Case({ p }: { p: Project }) {
               {i < 6 && j === 1 && <Lab index={i} />}
             </div>
           ))}
+          {i < 6 && <Walkthrough index={i} />}
           {shot && (
             <figure>
               <a href={"/art/" + p.id + ".png"}>
@@ -598,16 +633,23 @@ function Case({ p }: { p: Project }) {
                     p.title + " application screenshot, open full resolution"
                   }
                   loading="lazy"
-                  width="1320"
-                  height="825"
+                  width={extraShot ? 1280 : 1320}
+                  height={extraShot ? 800 : 825}
                 />
               </a>
-              <figcaption>Application screenshot · {p.checked}</figcaption>
+              <figcaption>
+                Application screenshot · {extraShot ? "27 Dec 2026" : p.checked}
+              </figcaption>
             </figure>
           )}
           <div className="limitations">
             <h3>Limitations</h3>
             <p>{p.limit}</p>
+            {i < 6 && (
+              <p>
+                <b>Next test.</b> {briefs[i][3]}
+              </p>
+            )}
           </div>
           <Link href={url(next)}>Next project · {next.title}</Link>
         </div>
@@ -634,7 +676,8 @@ function Experience() {
           <Link href="/projects/commerce/">A related synthetic project</Link>
         </div>
       </section>
-      <section className="band bio">
+      <Reporting />
+      <section className="band bio timeline">
         <div className="mono">Education & training</div>
         <div>
           {education.map(([name, description]) => (
@@ -711,6 +754,8 @@ function About({ overview = false }: { overview?: boolean }) {
         <Skills />
       )}
       <Social />
+      <Activity />
+      <Directions />
     </>
   );
 }
@@ -727,6 +772,9 @@ function Social() {
   );
 }
 function Page({ path }: { path: string }) {
+  if (views.some((v) => v.path === path)) return <Guide path={path} />;
+  if (path === "/research/") return <Research />;
+  if (path === "/ask/") return <Ask />;
   if (path === "/") return <Home />;
   if (path === "/work/")
     return (
@@ -745,8 +793,7 @@ function Page({ path }: { path: string }) {
   const p = projects.find((p) => url(p) === path);
   if (p) return <Case p={p} />;
   if (path === "/experience/") return <Experience />;
-  if (path === "/about/" || path === "/overview/")
-    return <About overview={path === "/overview/"} />;
+  if (path === "/about/") return <About />;
   if (path === "/contact/")
     return (
       <>
@@ -756,6 +803,8 @@ function Page({ path }: { path: string }) {
           desc="For engineering opportunities, research or collaboration, send me a message on LinkedIn. For questions about a public project, find the source on GitHub."
         />
         <Social />
+        <Share />
+        <Directions />
         <div className="band">
           <h2>Hiring or reviewing my work?</h2>
           <Link href="/overview/">Read the recruiter overview</Link>
@@ -787,7 +836,8 @@ export function App({ path }: { path: string }) {
 export const routes = [
   ...nav.map(([title, path]) => ({ title, path })),
   { title: "Contact", path: "/contact/" },
-  { title: "Recruiter overview", path: "/overview/" },
+  ...views.map((v) => ({ title: v.title + " overview", path: v.path })),
+  { title: "Ask Bharadwaj", path: "/ask/" },
   ...projects.map((p) => ({ title: p.title, path: url(p) })),
   ...labNames.map((title, i) => ({ title, path: laburl(i) })),
   { title: "Page not found", path: "/404/" },

@@ -10,7 +10,7 @@ const esc = (s: string) =>
 rmSync("docs", { recursive: true, force: true });
 cpSync("public", "docs", { recursive: true });
 await build({
-  entryPoints: ["src/client.tsx", "src/site.css"],
+  entryPoints: ["src/client.tsx", "src/site.css", "src/upgrade.css"],
   outdir: "docs",
   bundle: true,
   minify: true,
@@ -46,7 +46,7 @@ for (const { path, title } of routes) {
     desc +
     '"><meta property="og:image" content="' +
     origin +
-    '/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{}</script></head><body><noscript><style>.plot canvas{background:url(/surface.webp) center/contain no-repeat}.mobile,.tools button,.terrain button,.counter,.filter,.options,.pipe button,.actions button{display:none!important}@media(max-width:875px){.top{height:auto;flex-wrap:wrap}header nav{display:flex;gap:14px;flex-wrap:wrap;order:3;width:100%}}</style></noscript><div data-path="' +
+    '/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.svg"><link rel="preload" href="/inter.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/upgrade.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"}catch{}</script></head><body><noscript><style> .mobile,.tools button,.terrain button,.counter,.filter,.options,.pipe button,.actions button{display:none!important}@media(max-width:875px){.top{height:auto;flex-wrap:wrap}header nav{display:flex;gap:14px;flex-wrap:wrap;order:3;width:100%}}</style></noscript><div data-path="' +
     path +
     '" id="app">' +
     body +

@@ -1,3 +1,4 @@
+import { Layers, ImportCSV, MapSwipe, Sequence, Relay } from "./Experiments";
 import { useState } from "react";
 import { ArrowRight, Check, Undo2 } from "lucide-react";
 import projects from "./projects.json";
@@ -37,12 +38,45 @@ const confusion = [
 function Risk() {
   const [i, set] = useState(0);
   const [tp, fp, tn, fn] = confusion[i];
+  const [alarm, A] = useState(50),
+    [miss, M] = useState(400);
+  const costs = confusion.map((c) => c[1] * alarm + c[3] * miss);
+  const thresholds = ["0.50", "0.30", "0.15"];
+  const best = thresholds
+    .filter((_, n) => costs[n] === Math.min(...costs))
+    .join(" and ");
   return (
     <>
       <p>
-        Lower the threshold to catch more defaults. Each false alarm costs ₹50
-        and each missed default costs ₹400 in this synthetic exercise.
+        Lower the threshold to catch more defaults. Change the costs to see
+        which of the three recorded choices fits your assumptions.
       </p>
+      <div className="costs">
+        <label>
+          False alarm <output>₹{alarm}</output>
+          <input
+            aria-label="False alarm cost"
+            type="range"
+            min="10"
+            max="300"
+            step="10"
+            value={alarm}
+            onChange={(e) => A(+e.target.value)}
+          />
+        </label>
+        <label>
+          Missed default <output>₹{miss}</output>
+          <input
+            type="range"
+            aria-label="Missed default cost"
+            min="50"
+            max="1200"
+            step="50"
+            value={miss}
+            onChange={(e) => M(+e.target.value)}
+          />
+        </label>
+      </div>
       <Options values={["0.50", "0.30", "0.15"]} i={i} set={set} />
       <div className="split" aria-live="polite">
         <table>
@@ -69,18 +103,41 @@ function Risk() {
         </table>
         <div className="stat">
           <span>Simulated cost</span>
-          <strong>₹{(fp * 50 + fn * 400).toLocaleString("en-IN")}</strong>
+          <strong>₹{costs[i].toLocaleString("en-IN")}</strong>
           <div className="meter">
-            <i style={{ width: (fp * 50 + fn * 400) / 204 + "%" }} />
+            <i style={{ width: (costs[i] / Math.max(...costs)) * 100 + "%" }} />
           </div>
           <span>
             {((tp / (tp + fn)) * 100).toFixed(2)}% recall · {fn} missed
           </span>
         </div>
       </div>
+      <div className="costchart">
+        {thresholds.map((t, n) => (
+          <button key={t} onClick={() => set(n)} aria-pressed={i === n}>
+            <span>{t}</span>
+            <i style={{ width: (costs[n] / Math.max(...costs)) * 100 + "%" }} />
+            <b>₹{costs[n].toLocaleString("en-IN")}</b>
+          </button>
+        ))}
+      </div>
+      <div className="row verdict">
+        <b aria-live="polite">Lowest cost · {best}</b>
+        <button
+          className="link"
+          onClick={() => {
+            A(50);
+            M(400);
+            set(0);
+          }}
+        >
+          Reset costs
+        </button>
+      </div>
       <small>
-        Recorded model replay · At 0.15 the cost is ₹6,050, versus ₹11,800 at
-        0.50. Flagging nobody costs ₹20,400.
+        Original assumptions · ₹50 per false alarm, ₹400 per missed default. At
+        0.15 the cost is ₹6,050, versus ₹11,800 at 0.50. Flagging nobody costs
+        ₹20,400.
       </small>
     </>
   );
@@ -122,6 +179,7 @@ function Vision() {
         Recorded inference on one image · 59.40% for Keep left became 90.90% for
         No entry. These scores do not measure overall accuracy.
       </small>
+      <Layers />
     </>
   );
 }
@@ -222,6 +280,7 @@ function Geo() {
         Recorded example · Rounded coordinates in sample map units. No algorithm
         runs on this page.
       </small>
+      <MapSwipe lines={lines} selected={n} set={set} />
     </>
   );
 }
@@ -322,6 +381,7 @@ function Quality() {
           Undo
         </button>
       </div>
+      <ImportCSV />
     </>
   );
 }
@@ -363,6 +423,7 @@ function Pipe() {
           </button>
         ))}
       </div>
+      <Relay i={i} />
       <div className="schema" aria-label="Database relationships">
         Customers → Orders → Payments
         <br />
@@ -427,6 +488,7 @@ function Booking() {
           Reload view
         </button>
       </div>
+      <Sequence action={msg} saved={saved} />
       <small>
         Isolated simulation · The earlier hosted check also went from 30 to 29
         and back to 30 after cancellation.

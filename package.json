@@ -1,12 +1,14 @@
 {
   "name": "vb-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "",
   "scripts": {
     "build": "tsx build.tsx",
     "check": "tsc --noEmit",
     "lint": "eslint src build.tsx",
-    "preview": "python -m http.server 4173 --directory docs --bind 127.0.0.1"
+    "preview": "python -m http.server 4173 --directory docs --bind 127.0.0.1",
+    "test": "node verify.mjs",
+    "release": "npm run check && npm run lint && npm run build && npm test"
   },
   "type": "module",
   "dependencies": {

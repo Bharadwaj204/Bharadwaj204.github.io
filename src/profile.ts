@@ -3,7 +3,7 @@ export const profile = {
   github: "https://github.com/Bharadwaj204",
   linkedin: "https://www.linkedin.com/in/vaniganipalli-bharadwaj-988770280/",
   description:
-    "I build intelligent systems, turn complex data into actionable insights, and deliver practical software solutions.",
+    "I build machine learning applications, data pipelines and software that help people make decisions.",
 };
 export const experience = [
   "At Kantar, I worked with Microsoft Fabric and PySpark to transform data for recurring reports. I used validation checks to catch inconsistencies before they reached Power BI dashboards.",

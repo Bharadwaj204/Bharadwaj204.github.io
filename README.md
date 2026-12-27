@@ -1,4 +1,4 @@
-# Vaniganipalli Bharadwaj · Engineering portfolio
+# Vaniganipalli Bharadwaj · Engineering portfolio 2.0
 
 [Portfolio](https://bharadwaj204.github.io/) · [Work](https://bharadwaj204.github.io/work/) · [Lab](https://bharadwaj204.github.io/lab/) · [Recruiter overview](https://bharadwaj204.github.io/overview/)
 
@@ -10,9 +10,7 @@ Use Node.js 22, npm and Python 3 for the preview server. From the repository roo
 
 ~~~sh
 npm ci
-npm run check
-npm run lint
-npm run build
+npm run release
 npm run preview
 ~~~
 
@@ -36,3 +34,12 @@ The first six entries correspond in order to the lab components and gallery. Upd
 ## Testing and content
 
 See PORTFOLIO_CONTEXT.md for editorial constraints and TEST_REPORT.md for tested flows. External demos are optional. The site sends no input to them and has no analytics or message collection form. Opening a third-party link leaves the site.
+
+## Version 2.0
+
+- /overview/, /overview/engineer/, /overview/researcher/ and /overview/admissions/ are distinct, linkable reading paths. Use the recruiter print action for a compact, browser-generated summary.
+- /ask/ ranks local project evidence and professional copy by keywords. It has no AI API, account requirement or search logging. /research/ contains proposed questions, not publication claims.
+- src/Guides.tsx contains audience selections, short briefs, recording links, research interests and local search. src/Experiments.tsx adds diagrams, file review and interactive explanations. The labs use six short, silent MP4 walkthroughs assembled from real browser states.
+- The CSV inspector processes up to 500 records in the current tab. Export escapes quotes and prefixes formula-like or fragile fields with an apostrophe. Use sample data. It makes no upload and has no server-side storage.
+- src/activity.json is a dated snapshot for selected public projects. To refresh it, verify public visibility and update only the project ID, date and short commit ID. Check the commit links signed out and update the display date. No GitHub credential belongs in this site.
+- npm run release checks types, lint, static rendering and the generated pages, links, videos and file types. npm test runs verify.mjs against the last build. Test mobile and desktop controls and scan the exact commit before pushing.

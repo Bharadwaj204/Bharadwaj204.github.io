@@ -79,17 +79,19 @@ function render(
 }
 export function Terrain() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const [active, activate] = useState(false);
   const [playing, setPlaying] = useState(false),
     [mode, setMode] = useState(0);
   const tilt = useRef(0),
     t = useRef(0);
   useEffect(() => {
-    setPlaying(
-      !matchMedia("(prefers-reduced-motion: reduce), (max-width: 875px)")
-        .matches,
-    );
+    const canvas = ref.current!;
+    const start = () => activate(true);
+    canvas.addEventListener("pointerenter", start, { once: true });
+    return () => canvas.removeEventListener("pointerenter", start);
   }, []);
   useEffect(() => {
+    if (!active && !playing && mode === 0) return;
     const canvas = ref.current!;
     let frame = 0,
       last = 0,
@@ -108,7 +110,10 @@ export function Terrain() {
     function move(e: PointerEvent) {
       if (e.pointerType !== "mouse") return;
       tilt.current = (e.offsetX / canvas.clientWidth - 0.5) * 0.65;
-      if (!playing) draw();
+      if (!playing) {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(draw);
+      }
     }
     const ob = new IntersectionObserver((entries) => {
       shown = entries[0].isIntersecting;
@@ -128,10 +133,20 @@ export function Terrain() {
       watch.disconnect();
       canvas.removeEventListener("pointermove", move);
     };
-  }, [mode, playing]);
+  }, [mode, playing, active]);
   return (
     <figure className="terrain">
       <div className="plot">
+        {!active && !playing && !mode && (
+          <img
+            className="poster"
+            fetchPriority="high"
+            alt=""
+            src="/surface.webp"
+            srcSet="/surface-small.webp 720w, /surface.webp 1360w"
+            sizes="(max-width: 660px) 96vw, 620px"
+          />
+        )}
         <svg viewBox="0 0 680 445" aria-hidden="true" className="grid">
           <defs>
             <pattern
@@ -182,7 +197,10 @@ export function Terrain() {
           <button
             aria-label={playing ? "Pause terrain" : "Play terrain"}
             title={playing ? "Pause" : "Play"}
-            onClick={() => setPlaying(!playing)}
+            onClick={() => {
+              activate(true);
+              setPlaying(!playing);
+            }}
           >
             {playing ? (
               <Pause size={14} fill="currentColor" />
@@ -193,7 +211,10 @@ export function Terrain() {
           <button
             aria-label="Next surface"
             title="Next surface"
-            onClick={() => setMode((mode + 1) % 3)}
+            onClick={() => {
+              activate(true);
+              setMode((mode + 1) % 3);
+            }}
           >
             <RefreshCw size={15} />
           </button>
