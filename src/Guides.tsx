@@ -1,3 +1,4 @@
+import { Resume, resumePath } from "./Credentials";
 import { useState } from "react";
 import {
   ArrowUpRight,
@@ -153,6 +154,14 @@ export function Guide({ path }: { path: string }) {
         </div>
         <h1>{v.lead}</h1>
         <p>{v.text}</p>
+        {(v === views[0] || v === views[3]) && (
+          <div className="homeFiles noPrint">
+            <Resume />
+            <a href="/credentials/">
+              Certificates &amp; achievements <ArrowRight size={15} />
+            </a>
+          </div>
+        )}
       </section>
       {path === "/overview/" && (
         <div className="strip">
@@ -325,6 +334,7 @@ function findAnswers(question: string) {
   if (!q) return [];
   const words =
     q
+      .replace(/résumé/g, "resume")
       .replace(/machine learning/g, "ml")
       .replace(/deep learning/g, "cnn")
       .replace(/data engineering/g, "etl")
@@ -368,6 +378,18 @@ function findAnswers(question: string) {
           ].includes(s),
       ) || [];
   const pages = [
+    [
+      "Certificates and achievements",
+      "I earned the Salesforce Agentforce Specialist and HackerRank Python (Basic) credentials and placed 33rd in NxtWave’s advanced DSA CodeVerse contest #23.",
+      "/credentials/",
+      "certifications certification certificate credentials rank workshops hackathon masai awards",
+    ],
+    [
+      "Résumé (PDF)",
+      "Read my one-page résumé with selected projects, skills, experience and education.",
+      resumePath,
+      "resume cv download",
+    ],
     [
       "Experience at Kantar",
       experience.join(" "),

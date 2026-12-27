@@ -26,6 +26,23 @@ for (const path of pages) {
     );
   }
 }
+const resume = readFileSync("docs/Bharadwaj-Resume.pdf");
+assert.equal(resume.toString("ascii", 0, 5), "%PDF-");
+assert(
+  !/drive\.google|mailto:|tel:|\/EmbeddedFile/i.test(resume.toString("latin1")),
+);
+const gallery = read("docs/credentials/index.html");
+const assets = readdirSync("docs/credentials").filter((f) =>
+  f.endsWith(".webp"),
+);
+assert.equal(assets.length, 18);
+for (const img of [...assets.map((n) => "credentials/" + n), "portrait.webp"]) {
+  const file = readFileSync("docs/" + img);
+  assert.equal(file.toString("ascii", 8, 12), "WEBP");
+  assert(!/EXIF|XMP /i.test(file.toString("latin1")));
+  if (img.startsWith("credentials"))
+    assert(gallery.includes('href="/' + img + '"'));
+}
 for (const video of demos) assert(statSync("docs" + video).size > 1000);
 for (const name of readdirSync("docs", { recursive: true })) {
   const file = join("docs", name);
@@ -42,6 +59,7 @@ for (const name of readdirSync("docs", { recursive: true })) {
       ".xml",
       ".webp",
       ".mp4",
+      ...(name === "Bharadwaj-Resume.pdf" ? [".pdf"] : []),
     ].includes(extname(name)),
     name,
   );

@@ -11,6 +11,7 @@ import {
   views,
   briefs,
 } from "./Guides";
+import { Resume, Portrait, Credentials, resumePath } from "./Credentials";
 import { Reporting } from "./Experiments";
 import { useState, useEffect, useRef } from "react";
 import {
@@ -99,6 +100,12 @@ function Header({ path }: { path: string }) {
   const options = [
     ...nav,
     ["Contact", "/contact/"],
+    [
+      "Certificates & achievements",
+      "/credentials/",
+      "credentials certifications salesforce agentforce dsa rank 33 hackathon masai python hackerrank",
+    ],
+    ["Résumé (PDF)", resumePath, "resume download cv"],
     ...views.map((v) => [v.title + " overview", v.path]),
     ["Ask Bharadwaj", "/ask/"],
     ...projects.map((p) => [p.title, url(p), p.tech.join(" ")]),
@@ -234,6 +241,7 @@ function Foot() {
         <div className="row bottom">
           <Logo />
           <span>{profile.name}</span>
+          <a href="/credentials/">Credentials</a>
           <a href="/ask/">Ask Bharadwaj</a>
           <a href="/overview/">Recruiter overview</a>
           <a href={profile.linkedin}>
@@ -293,7 +301,7 @@ function Home() {
       <section className="hero">
         <div className="copy">
           <div className="identity">
-            <i />
+            <Portrait />
             {profile.name}
           </div>
           <h1>
@@ -309,6 +317,12 @@ function Home() {
             <a className="secondary" href="/lab/">
               <FlaskConical size={18} />
               Engineering lab
+            </a>
+          </div>
+          <div className="homeFiles">
+            <Resume />
+            <a href="/credentials/">
+              Credentials <ArrowRight size={15} />
             </a>
           </div>
         </div>
@@ -691,14 +705,23 @@ function Experience() {
       <section className="band bio">
         <div className="mono">Beyond the classroom</div>
         <div>
-          <h3>Buildathons & hackathons</h3>
+          <h2>Competitions &amp; credentials</h2>
+          <h3>Rank 33 in DSA CodeVerse</h3>
+          <p>
+            I placed 33rd in the advanced division of NxtWave’s bi-weekly
+            programming contest #23 in October 2025.
+          </p>
+          <h3>Buildathons &amp; hackathons</h3>
           <p>
             I took part in the OpenAI Academy × NxtWave Buildathon and a 48-hour
             hackathon with Masai School.
           </p>
-          <Link href="/projects/navigator/">
-            Explore the knowledge navigator
-          </Link>
+          <h3>Salesforce Certified Agentforce Specialist</h3>
+          <p>
+            I earned this certification in December 2025. My other coursework
+            includes Python, MongoDB and the Model Context Protocol.
+          </p>
+          <Link href="/credentials/">Browse certificates and achievements</Link>
         </div>
       </section>
     </>
@@ -707,15 +730,26 @@ function Experience() {
 function About({ overview = false }: { overview?: boolean }) {
   return (
     <>
-      <Intro
-        tag={overview ? "Recruiter overview" : "About"}
-        title={profile.name}
-        desc={
-          overview
-            ? "Applied AI & Data Engineer · Machine learning, data analytics, data engineering and full-stack development."
-            : "I build tools for people who need to understand a result before they act on it."
-        }
-      />
+      <div className="profileLead">
+        <div>
+          <Intro
+            tag={overview ? "Recruiter overview" : "About"}
+            title={profile.name}
+            desc={
+              overview
+                ? "Applied AI & Data Engineer · Machine learning, data analytics, data engineering and full-stack development."
+                : "I build tools for people who need to understand a result before they act on it."
+            }
+          />
+          <div className="homeFiles">
+            <Resume />
+            <a href="/credentials/">
+              View credentials <ArrowRight size={15} />
+            </a>
+          </div>
+        </div>
+        <Portrait large />
+      </div>
       <section className="band bio">
         <div className="mono">{overview ? "Experience" : "How I work"}</div>
         <div>
@@ -792,6 +826,7 @@ function Page({ path }: { path: string }) {
   if (path === "/projects/") return <Explorer />;
   const p = projects.find((p) => url(p) === path);
   if (p) return <Case p={p} />;
+  if (path === "/credentials/") return <Credentials />;
   if (path === "/experience/") return <Experience />;
   if (path === "/about/") return <About />;
   if (path === "/contact/")
@@ -803,6 +838,7 @@ function Page({ path }: { path: string }) {
           desc="For engineering opportunities, research or collaboration, send me a message on LinkedIn. For questions about a public project, find the source on GitHub."
         />
         <Social />
+        <Resume />
         <Share />
         <Directions />
         <div className="band">
@@ -836,6 +872,7 @@ export function App({ path }: { path: string }) {
 export const routes = [
   ...nav.map(([title, path]) => ({ title, path })),
   { title: "Contact", path: "/contact/" },
+  { title: "Certificates & achievements", path: "/credentials/" },
   ...views.map((v) => ({ title: v.title + " overview", path: v.path })),
   { title: "Ask Bharadwaj", path: "/ask/" },
   ...projects.map((p) => ({ title: p.title, path: url(p) })),

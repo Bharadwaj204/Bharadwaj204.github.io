@@ -25,3 +25,7 @@ The expanded build has 46 indexed pages, including three additional audience gui
 The focused test exercised audience navigation, question prompts and empty results, a synthetic reporting transformation, cost changes and reset, the network layer selector, the keyboard map divider, CSV import and export, the ETL example, booking state, video playback, mobile lab selection, contact-link copying and static rendering. CSV fixtures included commas in quotes, duplicates, blank values, formula-like text, malformed rows and an oversized file. Downloaded data was checked locally and the import flow made no external requests.
 
 The six silent walkthroughs are step-by-step captures of the portfolio examples. Four more public application screenshots cover pricing, DriveSense, NETCONF and voltage stability. The first release notes above are historical. The five GitHub snapshot links point to approved public projects.
+
+## Public profile update
+
+All 47 indexed routes passed local layout and internal link checks at 1440, 820, 390 and 320 CSS pixels. Selected templates including the gallery passed automated accessibility checks. Browser tests covered filtering, all 18 preview images, keyboard controls, the downloaded PDF, site search, the six labs, the recordings and access to certificate excerpts without JavaScript. The public PDF has one page and eight links. The credential excerpts document the supplied records. Issuer status was not independently verified.

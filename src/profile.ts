@@ -12,7 +12,7 @@ export const experience = [
 export const education = [
   [
     "REVA University",
-    "B.Tech studies in Computer Science and Engineering, specializing in Artificial Intelligence and Machine Learning.",
+    "B.Tech in Artificial Intelligence and Machine Learning, 2026. First Class with Distinction.",
   ],
   ["IIT Mandi", "Minor programme in Artificial Intelligence."],
   [
