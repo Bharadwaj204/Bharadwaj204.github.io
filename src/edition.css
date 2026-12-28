@@ -1,0 +1,297 @@
+.hero .actions {
+  gap: 10px;
+}
+.hero .actions a {
+  padding-inline: 17px;
+}
+.career {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  align-items: center;
+  gap: 5%;
+  border-top: 1px solid var(--line);
+  padding: 38px 0 26px;
+}
+.career h2 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  margin-top: 10px;
+  letter-spacing: -0.045em;
+}
+.career p,
+.tour p,
+.architecture p,
+.retail p,
+.contactHelp {
+  color: var(--muted);
+  margin: 10px 0 16px;
+  line-height: 1.65;
+}
+.tour {
+  margin: 0 0 30px;
+  max-width: 840px;
+}
+.tour summary,
+.architecture summary {
+  color: var(--teal);
+  font-weight: 580;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 10px 0;
+}
+.tour summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tour summary:hover,
+.architecture summary:hover {
+  text-decoration: underline;
+}
+.tour video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/9;
+  border-radius: 15px;
+  margin-top: 10px;
+  background: #09352f;
+}
+.resultLine {
+  font-size: 15px !important;
+  color: var(--teal) !important;
+  font-weight: 530;
+  border-left: 2px solid var(--teal);
+  padding-left: 12px;
+  margin-top: 14px !important;
+}
+.selected .gallery .project:last-child {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 30px;
+  align-content: center;
+}
+.selected .gallery .project:last-child .cover {
+  grid-row: 1/5;
+}
+.selected .gallery .project:last-child h3 {
+  align-self: end;
+}
+.wins > div:last-child,
+.roleFacts {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.wins > div:last-child {
+  margin-top: 30px;
+}
+.wins > div:last-child a,
+.roleFacts a {
+  border-top: 2px solid var(--teal);
+  padding: 15px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wins strong,
+.roleFacts strong {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.36;
+}
+.wins span,
+.roleFacts span {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.roleFacts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 14px;
+}
+.roleFacts small {
+  color: var(--teal);
+  font: 13px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.hiring .intro {
+  padding: 40px 0 32px;
+}
+.hiring .intro h1 {
+  font-size: clamp(32px, 4.3vw, 62px);
+  line-height: 1.07;
+  overflow-wrap: anywhere;
+}
+.hiring .intro p {
+  max-width: 760px;
+}
+.hiring .homeFiles {
+  overflow-wrap: anywhere;
+}
+.rolePick,
+.stages,
+.stages > div,
+.reportControls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.rolePick {
+  margin: 24px 0;
+}
+.rolePick a,
+.stages button,
+.reportControls select {
+  border: 1px solid var(--line);
+  font-weight: 550;
+  padding: 10px 15px;
+  font-size: 14px;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.rolePick a:hover,
+.stages button:hover {
+  border-color: var(--teal);
+}
+.rolePick a[aria-current],
+.stages button[aria-pressed="true"] {
+  color: white;
+  background: var(--button);
+  border-color: var(--button);
+}
+.architecture,
+.retail {
+  background: var(--soft);
+  padding: clamp(16px, 2.1vw, 28px);
+  margin: 28px 0 40px;
+  border-radius: 15px;
+}
+.stages {
+  gap: 6px;
+  margin: 20px 0;
+  color: var(--muted);
+}
+.stages button {
+  padding: 10px 12px;
+}
+.architecture details {
+  border-top: 1px solid var(--line);
+}
+.retail .mono {
+  margin-bottom: 12px;
+}
+.reportControls {
+  gap: 18px;
+  margin: 20px 0;
+}
+.reportControls label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.retailBars {
+  display: grid;
+  gap: 10px;
+  margin: 20px 0;
+}
+.retailBars div {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 98px;
+  align-items: center;
+  font-size: 14px;
+  gap: 9px;
+}
+.retailBars b {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 550;
+}
+.retailBars i {
+  background: var(--teal);
+  height: 13px;
+  border-radius: 0 4px 4px 0;
+}
+@media (max-width: 1020px) {
+  .wins > div:last-child {
+    grid-template-columns: 1fr 1fr;
+  }
+  .hero .actions a {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .roleFacts,
+  .career {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .wins .row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .selected .gallery .project:last-child {
+    display: block;
+  }
+  .roleFacts a {
+    padding: 12px 0;
+  }
+  .rolePick a {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+  .hiring .intro {
+    padding: 28px 0;
+  }
+  .stages > div {
+    flex: 1 1 42%;
+  }
+  .stages button {
+    width: 100%;
+  }
+  .stages svg {
+    display: none;
+  }
+  .wins strong {
+    font-size: 16px;
+  }
+  .wins > div:last-child {
+    gap: 13px;
+  }
+  .retailBars div {
+    grid-template-columns: 27px 1fr 82px;
+    font-size: 12px;
+  }
+  .hero .actions {
+    margin-top: 20px;
+  }
+  .hero .homeFiles {
+    margin-top: 12px;
+  }
+}
+@media print {
+  .hiring .roleFacts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .hiring .roleFacts strong {
+    font-size: 11pt;
+  }
+  .hiring .roleFacts span {
+    font-size: 9pt;
+  }
+  .hiring .intro {
+    padding: 0;
+  }
+  .hiring .guided a {
+    break-inside: avoid;
+  }
+  .hiring .noPrint {
+    display: none !important;
+  }
+}

@@ -26,11 +26,35 @@ for (const path of pages) {
     );
   }
 }
-const resume = readFileSync("docs/Bharadwaj-Resume.pdf");
-assert.equal(resume.toString("ascii", 0, 5), "%PDF-");
-assert(
-  !/drive\.google|mailto:|tel:|\/EmbeddedFile/i.test(resume.toString("latin1")),
-);
+const resumes = [
+  "Resume",
+  "Data-Engineering",
+  "Analytics",
+  "Software",
+  "Machine-Learning",
+].map((name) => "Bharadwaj-" + name + ".pdf");
+for (const name of resumes) {
+  const resume = readFileSync("docs/" + name);
+  assert.equal(resume.toString("ascii", 0, 5), "%PDF-");
+  assert(
+    !/drive\.google|mailto:|tel:|\/EmbeddedFile/i.test(
+      resume.toString("latin1"),
+    ),
+  );
+}
+for (const [i, slug] of [
+  "",
+  "data-engineering/",
+  "analytics/",
+  "software/",
+  "machine-learning/",
+].entries()) {
+  const guide = read("docs/overview/" + slug + "index.html");
+  assert(guide.includes("/" + resumes[i]));
+  assert(guide.includes("/demos/overview.mp4"));
+}
+assert.equal(pages.filter((p) => p.startsWith("/overview/")).length, 8);
+demos.push("/demos/overview.mp4");
 const gallery = read("docs/credentials/index.html");
 const assets = readdirSync("docs/credentials").filter((f) =>
   f.endsWith(".webp"),
@@ -59,7 +83,7 @@ for (const name of readdirSync("docs", { recursive: true })) {
       ".xml",
       ".webp",
       ".mp4",
-      ...(name === "Bharadwaj-Resume.pdf" ? [".pdf"] : []),
+      ...(resumes.includes(name) ? [".pdf"] : []),
     ].includes(extname(name)),
     name,
   );

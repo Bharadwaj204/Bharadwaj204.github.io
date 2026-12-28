@@ -9,7 +9,6 @@ import {
   GitCommitHorizontal,
   BookOpen,
   MessagesSquare,
-  Printer,
 } from "lucide-react";
 import projects from "./projects.json";
 import activity from "./activity.json";
@@ -74,13 +73,13 @@ export const briefs = [
   [
     "Which accounts merit review?",
     "Compare the cost of false alarms and missed defaults on 240 held-out synthetic accounts.",
-    "The 0.15 threshold cost ₹6,050 versus ₹11,800 at 0.50.",
+    "Simulated cost fell 48.7%, from ₹11,800 to ₹6,050 on 240 held-out accounts.",
     "Test how the choice changes with a different default rate and per-error costs.",
   ],
   [
     "Why did one sign look wrong to the model?",
     "Trace a synthetic sign through the upload and training pipelines, then align RGB and BGR channels.",
-    "The expected No entry class led at 90.90% confidence on that image.",
+    "The corrected pipeline predicted No entry with 90.90% confidence on one synthetic sign.",
     "Run the same regression across a licensed, class-balanced test set.",
   ],
   [
@@ -154,7 +153,7 @@ export function Guide({ path }: { path: string }) {
         </div>
         <h1>{v.lead}</h1>
         <p>{v.text}</p>
-        {(v === views[0] || v === views[3]) && (
+        {v === views[3] && (
           <div className="homeFiles noPrint">
             <Resume />
             <a href="/credentials/">
@@ -163,16 +162,6 @@ export function Guide({ path }: { path: string }) {
           </div>
         )}
       </section>
-      {path === "/overview/" && (
-        <div className="strip">
-          <h2>Data analytics at Kantar</h2>
-          <p>{experience[0]}</p>
-          <button className="link noPrint" onClick={() => window.print()}>
-            <Printer size={16} />
-            Print overview
-          </button>
-        </div>
-      )}
       {path === views[3].path && (
         <div className="strip">
           {education.map(([name, detail]) => (
@@ -378,6 +367,18 @@ function findAnswers(question: string) {
           ].includes(s),
       ) || [];
   const pages = [
+    [
+      "Retail pipeline and replay checks",
+      "Run a local SQLite pipeline and inspect sales by region across 1,200 synthetic orders.",
+      "/projects/commerce/",
+      "retail pipeline sqlite replay ETL",
+    ],
+    [
+      "Role-specific résumés",
+      "Choose an engineering, analytics, software or ML focus and download a one-page résumé.",
+      "/overview/",
+      "hiring recruiter roles resumes",
+    ],
     [
       "Certificates and achievements",
       "I earned the Salesforce Agentforce Specialist and HackerRank Python (Basic) credentials and placed 33rd in NxtWave’s advanced DSA CodeVerse contest #23.",

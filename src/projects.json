@@ -55,7 +55,7 @@
   },
   {
     "id": "maps",
-    "title": "Cartographic Generalization AI",
+    "title": "Cartographic Generalization Engine",
     "category": ["Research", "Full stack"],
     "tech": ["Python", "FastAPI", "React", "TypeScript", "WKT"],
     "status": "Tested demo",
@@ -113,7 +113,7 @@
     "category": ["Data engineering", "Data analytics", "Automation"],
     "tech": ["Python", "SQL", "ETL", "SQLite", "Streamlit", "pandas"],
     "status": "Tested demo",
-    "summary": "Following a fictional order through five relational tables to a revenue chart.",
+    "summary": "Follow an order from five SQL tables into a dashboard and test a retail pipeline against repeat uploads.",
     "sections": [
       [
         "Start with relationships",

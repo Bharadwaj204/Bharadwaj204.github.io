@@ -1,0 +1,122 @@
+{
+  "audit": {
+    "loaded": 3000,
+    "repeats": 1,
+    "rejected": 2
+  },
+  "replay": {
+    "loaded": 0,
+    "repeats": 3001,
+    "rejected": 2
+  },
+  "rows": [
+    {
+      "month": 1,
+      "region": "East",
+      "orders": 66,
+      "paise": 13975900
+    },
+    {
+      "month": 1,
+      "region": "North",
+      "orders": 67,
+      "paise": 14711700
+    },
+    {
+      "month": 1,
+      "region": "West",
+      "orders": 67,
+      "paise": 14153400
+    },
+    {
+      "month": 2,
+      "region": "East",
+      "orders": 67,
+      "paise": 14298400
+    },
+    {
+      "month": 2,
+      "region": "North",
+      "orders": 66,
+      "paise": 14588900
+    },
+    {
+      "month": 2,
+      "region": "West",
+      "orders": 67,
+      "paise": 13587700
+    },
+    {
+      "month": 3,
+      "region": "East",
+      "orders": 67,
+      "paise": 14864700
+    },
+    {
+      "month": 3,
+      "region": "North",
+      "orders": 67,
+      "paise": 14100400
+    },
+    {
+      "month": 3,
+      "region": "West",
+      "orders": 66,
+      "paise": 13731900
+    },
+    {
+      "month": 4,
+      "region": "East",
+      "orders": 66,
+      "paise": 14393900
+    },
+    {
+      "month": 4,
+      "region": "North",
+      "orders": 67,
+      "paise": 13740700
+    },
+    {
+      "month": 4,
+      "region": "West",
+      "orders": 67,
+      "paise": 13755400
+    },
+    {
+      "month": 5,
+      "region": "East",
+      "orders": 67,
+      "paise": 14586400
+    },
+    {
+      "month": 5,
+      "region": "North",
+      "orders": 66,
+      "paise": 13683900
+    },
+    {
+      "month": 5,
+      "region": "West",
+      "orders": 67,
+      "paise": 14625700
+    },
+    {
+      "month": 6,
+      "region": "East",
+      "orders": 67,
+      "paise": 14285700
+    },
+    {
+      "month": 6,
+      "region": "North",
+      "orders": 67,
+      "paise": 13702400
+    },
+    {
+      "month": 6,
+      "region": "West",
+      "orders": 66,
+      "paise": 14933900
+    }
+  ]
+}

@@ -22,3 +22,7 @@ Prefer one project per family. State test inputs and limitations. Review role, r
 The four audience guides present the same evidence with different selections. Industry experience is separated from a synthetic reporting walkthrough. All financial assumptions in the risk explorer are adjustable while the three measured confusion matrices remain fixed. A slider compares two recorded map states. The CNN diagram describes shapes and operations without claiming that the browser runs a trained model.
 
 The approved portrait, public résumé and 18 certificate excerpts exclude private contact information and credential identifiers. Keep original files and unconfirmed employment dates private. A linkable recruiter overview and printable summary remain available without exposing personal files.
+
+## Third edition
+
+Keep the five public résumés aligned with their role guides. Use LinkedIn as the public contact until a professional email is approved. Keep personal contact details, employment dates and private documents out of the build. The skills view links only confirmed tools to Kantar. The retail replay uses fictional data and a separate in-memory SQLite database. The diagram for map displacement describes geometry processing. Model confidence refers to one test image.

@@ -1,4 +1,13 @@
 import {
+  roles,
+  Hiring,
+  Achievements,
+  highlights,
+  Retail,
+  Tour,
+} from "./Hiring";
+import { Architecture } from "./Architecture";
+import {
   Guide,
   Views,
   Brief,
@@ -23,7 +32,7 @@ import {
   X,
   Sun,
   Moon,
-  FlaskConical,
+  BriefcaseBusiness,
   ChevronDown,
   Network,
   Database,
@@ -106,6 +115,9 @@ function Header({ path }: { path: string }) {
       "credentials certifications salesforce agentforce dsa rank 33 hackathon masai python hackerrank",
     ],
     ["Résumé (PDF)", resumePath, "resume download cv"],
+    ...roles
+      .slice(1)
+      .map((r) => [r.name + " recruiter guide", r.path, "hiring resume"]),
     ...views.map((v) => [v.title + " overview", v.path]),
     ["Ask Bharadwaj", "/ask/"],
     ...projects.map((p) => [p.title, url(p), p.tech.join(" ")]),
@@ -276,22 +288,26 @@ function Intro({
 function Gallery({ count = 6 }: { count?: number }) {
   return (
     <div className="gallery">
-      {projects.slice(0, count).map((p, i) => (
-        <a key={p.id} className="project" href={url(p)}>
-          <div className="cover">
-            <img src={p.art} alt="" loading="lazy" width="960" height="560" />
-            <span className="number">
-              0{i + 1} / {p.category[0]}
-            </span>
-          </div>
-          <h3>
-            {p.title}
-            <ArrowUpRight />
-          </h3>
-          <p>{p.summary}</p>
-          <div className="tech">{p.tech.slice(0, 3).join("   /   ")}</div>
-        </a>
-      ))}
+      {[0, 4, 1, 3, 2, 5]
+        .slice(0, count)
+        .map((i) => projects[i])
+        .map((p, i) => (
+          <a key={p.id} className="project" href={url(p)}>
+            <div className="cover">
+              <img src={p.art} alt="" loading="lazy" width="960" height="560" />
+              <span className="number">
+                0{i + 1} / {p.category[0]}
+              </span>
+            </div>
+            <h3>
+              {p.title}
+              <ArrowUpRight />
+            </h3>
+            <p>{p.summary}</p>
+            <p className="resultLine">{highlights[p.id]}</p>
+            <div className="tech">{p.tech.slice(0, 3).join("   /   ")}</div>
+          </a>
+        ))}
     </div>
   );
 }
@@ -309,14 +325,18 @@ function Home() {
             <br />
             Data Engineer<span>.</span>
           </h1>
-          <p>{profile.description}</p>
+          <p>
+            I’m an AI and Machine Learning graduate with data analytics
+            experience at Kantar. I build pipelines and test models using
+            Python, SQL and PySpark.
+          </p>
           <div className="actions">
             <a className="primary" href="/work/">
               View selected work <ArrowRight size={18} />
             </a>
-            <a className="secondary" href="/lab/">
-              <FlaskConical size={18} />
-              Engineering lab
+            <a className="secondary" href="/overview/">
+              <BriefcaseBusiness size={18} />
+              Recruiter overview
             </a>
           </div>
           <div className="homeFiles">
@@ -328,13 +348,24 @@ function Home() {
         </div>
         <Terrain />
       </section>
+      <section className="career">
+        <div>
+          <div className="mono">Industry experience</div>
+          <h2>Data Analytics Intern · Kantar</h2>
+        </div>
+        <div>
+          <p>{experience[0]}</p>
+          <Link href="/experience/">Experience &amp; education</Link>
+        </div>
+      </section>
+      <Tour />
       <Views />
       <section className="band selected">
         <div className="row">
           <h2>Selected work</h2>
           <Link href="/work/">View all work</Link>
         </div>
-        <Gallery count={4} />
+        <Gallery count={5} />
         <Directions />
       </section>
       <section className="band labPreview">
@@ -349,14 +380,7 @@ function Home() {
         </div>
         <Lab index={0} />
       </section>
-      <section className="band bio">
-        <div className="mono">Industry experience</div>
-        <div>
-          <h2>Data analytics at Kantar</h2>
-          <p>{experience[0]}</p>
-          <Link href="/experience/">Experience & education</Link>
-        </div>
-      </section>
+      <Achievements />
       <Skills />
       <section className="band row">
         <h2>Explore {projects.length} project families</h2>
@@ -370,6 +394,10 @@ function Home() {
 function Skills() {
   const skills = [
     "Python",
+    "TensorFlow",
+    "JavaScript",
+    "MongoDB",
+    "OpenCV",
     "SQL",
     "ETL",
     "React",
@@ -395,14 +423,24 @@ function Skills() {
         ))}
       </div>
       <div aria-live="polite" className="skillList">
-        {matches.length ? (
-          matches.map((p) => (
-            <a href={url(p)} key={p.id}>
-              {p.title} <small>{p.status}</small>
-              <ArrowUpRight size={16} />
-            </a>
-          ))
-        ) : (
+        {["Python", "JavaScript", "MongoDB"].includes(skill) && (
+          <a href="/credentials/">
+            {skill === "Python"
+              ? "HackerRank · Python (Basic)"
+              : skill === "MongoDB"
+                ? "Infosys Springboard · MongoDB"
+                : "NxtWave · Dynamic Web Application"}
+            <small>Credential</small>
+            <ArrowUpRight size={16} />
+          </a>
+        )}
+        {matches.map((p) => (
+          <a href={url(p)} key={p.id}>
+            {p.title} <small>{p.status}</small>
+            <ArrowUpRight size={16} />
+          </a>
+        ))}
+        {["Microsoft Fabric", "PySpark", "Power BI"].includes(skill) && (
           <a href="/experience/">
             {skill} at Kantar <small>Professional experience</small>
             <ArrowUpRight size={16} />
@@ -630,6 +668,7 @@ function Case({ p }: { p: Project }) {
               <figcaption>Concept illustration · {p.category[0]}</figcaption>
             </figure>
           )}
+          {i < 6 && <Architecture id={p.id} />}
           {p.sections.map(([name, text], j) => (
             <div key={name}>
               <h2>{name}</h2>
@@ -637,6 +676,7 @@ function Case({ p }: { p: Project }) {
               {i < 6 && j === 1 && <Lab index={i} />}
             </div>
           ))}
+          {p.id === "commerce" && <Retail />}
           {i < 6 && <Walkthrough index={i} />}
           {shot && (
             <figure>
@@ -683,7 +723,7 @@ function Experience() {
         <div className="mono">Professional experience</div>
         <div>
           <h2>Kantar</h2>
-          <h3>Data analytics</h3>
+          <h3>Data Analytics Intern</h3>
           {experience.map((s) => (
             <p key={s}>{s}</p>
           ))}
@@ -806,6 +846,13 @@ function Social() {
   );
 }
 function Page({ path }: { path: string }) {
+  if (roles.some((r) => r.path === path))
+    return (
+      <>
+        <Views path="/overview/" />
+        <Hiring path={path} />
+      </>
+    );
   if (views.some((v) => v.path === path)) return <Guide path={path} />;
   if (path === "/research/") return <Research />;
   if (path === "/ask/") return <Ask />;
@@ -843,6 +890,10 @@ function Page({ path }: { path: string }) {
         <Directions />
         <div className="band">
           <h2>Hiring or reviewing my work?</h2>
+          <p className="contactHelp">
+            Choose a focus to download a role-specific résumé or share a
+            shortlist of relevant projects.
+          </p>
           <Link href="/overview/">Read the recruiter overview</Link>
         </div>
       </>
@@ -873,6 +924,9 @@ export const routes = [
   ...nav.map(([title, path]) => ({ title, path })),
   { title: "Contact", path: "/contact/" },
   { title: "Certificates & achievements", path: "/credentials/" },
+  ...roles
+    .slice(1)
+    .map((r) => ({ title: r.title + " hiring guide", path: r.path })),
   ...views.map((v) => ({ title: v.title + " overview", path: v.path })),
   { title: "Ask Bharadwaj", path: "/ask/" },
   ...projects.map((p) => ({ title: p.title, path: url(p) })),

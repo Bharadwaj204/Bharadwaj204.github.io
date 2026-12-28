@@ -43,3 +43,7 @@ See PORTFOLIO_CONTEXT.md for editorial constraints and TEST_REPORT.md for tested
 - The CSV inspector processes up to 500 records in the current tab. Export escapes quotes and prefixes formula-like or fragile fields with an apostrophe. Use sample data. It makes no upload and has no server-side storage.
 - src/activity.json is a dated snapshot for selected public projects. To refresh it, verify public visibility and update only the project ID, date and short commit ID. Check the commit links signed out and update the display date. No GitHub credential belongs in this site.
 - npm run release checks types, lint, static rendering and the generated pages, links, videos and file types. npm test runs verify.mjs against the last build. Test mobile and desktop controls and scan the exact commit before pushing.
+
+## Version 3.0
+
+The [recruiter guide](https://bharadwaj204.github.io/overview/) has four shareable role views and a general summary. Each view has its own static page and a matching one-page résumé. The introduction video has no audio and includes a text alternative. Project evidence and architecture steps live in src/Hiring.tsx and src/Architecture.tsx. The reproducible retail example runs locally using [Python and SQLite](retail/README.md). Check its snapshot with `python retail/pipeline.py --check` before release.

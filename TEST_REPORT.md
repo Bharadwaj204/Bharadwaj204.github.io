@@ -29,3 +29,7 @@ The six silent walkthroughs are step-by-step captures of the portfolio examples.
 ## Public profile update
 
 All 47 indexed routes passed local layout and internal link checks at 1440, 820, 390 and 320 CSS pixels. Selected templates including the gallery passed automated accessibility checks. Browser tests covered filtering, all 18 preview images, keyboard controls, the downloaded PDF, site search, the six labs, the recordings and access to certificate excerpts without JavaScript. The public PDF has one page and eight links. The credential excerpts document the supplied records. Issuer status was not independently verified.
+
+## Version 3.0
+
+The build checks 51 indexed pages, seven videos and the mapping from five recruiter views to their PDF files. Local Chrome checks covered the 51 pages at 1440, 820, 390 and 320 pixels, the 18 credential excerpts, the five matching downloads, link copying, lab interactions, six architecture diagrams, walkthrough playback and the retail filters. The replay test compared integer totals and row counts across two loads of one fictional CSV. These tests cover portfolio fixtures, not external service uptime or production-scale performance.
